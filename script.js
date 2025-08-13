@@ -28,13 +28,13 @@ function addTask (){
     task.append(div);
    
 taskName.append(input.value);
-   input.value = "";
+   input.value = "";// to return a input is empty 
 }
 
 //Event delegation
 task.addEventListener("click", (e) => {
-  if (e.target.id == "delete-btn") {
-    e.target.parentElement.remove();
+  if (e.target.id == "delete-btn") {// if a target is deletebtn ->  delete if 
+   deleteTask(e)
   }
   if (e.target.type === "checkbox") {
     clickToCheckBox(e);
@@ -49,7 +49,7 @@ function deleteTask(e) {
 function clickToCheckBox(e) {
     console.log("click");
     if (e.target.checked) {
-      e.target.parentElement.parentElement.style.backgroundColor = "#adadadff";
+      e.target.parentElement.parentElement.style.backgroundColor = "#adadadff"; 
       e.target.parentElement.parentElement.style.textDecoration =
         "line-through";
     }
