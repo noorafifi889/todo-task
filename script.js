@@ -1,63 +1,72 @@
-const input = document.getElementById("input-add-task");
-const addBtn = document.getElementById("btn-add");
-const task = document.getElementById("container2");
+const inputTask = document.getElementById("input-task");
+const from = document.getElementById("form");
+const containerTask = document.getElementById("container2");
 
-addBtn.addEventListener("click", addTask);
-input.addEventListener("keydown", (e) => { // when I enter that add susscfully
-    if (e.key === "Enter") {
-       addTask();
-    }
+function handler(e) {
+  e.preventDefault();
+  //create a element
+  const id = "task-" + Date.now();
+  const value = inputTask.value;
+  if (!value) return;
+  const task = createATask(id, value);
+  containerTask.append(task);
+  saveToStorage(id, value);
+}
+from.addEventListener("submit", handler);
+
+function saveToStorage(id, value) {
+  const storeList = localStorage.getItem("tasks");
+  const parseList = JSON.parse(storeList) || [];
+  parseList.push({ id, value });
+  const stringifyList = JSON.stringify(parseList);
+  localStorage.setItem("tasks", stringifyList);
+}
+function createATask(id, value) {
+  const task = document.createElement("div");
+  task.classList.add("newTask");
+  task.id = "newTask";
+  task.setAttribute("id", `task-item-${id}`);
+
+  const divContainer = document.createElement("div");
+  divContainer.classList.add("divContainar");
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.id = id;
+  const taskName = document.createElement("label");
+  taskName.htmlFor = id;
+  taskName.textContent = value;
+  divContainer.append(checkbox, taskName);
+
+  const deleteBtn = document.createElement("p");
+  deleteBtn.classList.add("delete-btn");
+  deleteBtn.textContent = "Delete";
+  deleteBtn.dataset.taskId = id;
+
+  task.append(divContainer, deleteBtn);
+  inputTask.value = "";
+  return task;
+}
+
+containerTask.addEventListener("click", (e) => {
+  if (e.target.classList.contains("delete-btn")) {
+    const taskId = e.target.getAttribute("data-task-id");
+    const removeTask = document.getElementById(`task-item-${taskId}`);
+    console.log(removeTask);
+    removeTask.remove();
+    removeFromStorage(taskId);
+  }
 });
-function addTask (){
-    if (input.value == "") {
-        return
-    }
-    console.log(input.value) 
-    const div = document.createElement('div');
-    const taskName = document.createElement('p');
-    const checkboxInput= document.createElement('input');
-    const deleteBtn = document.createElement('button');
-    checkboxInput.type= "checkbox"
-    deleteBtn.id = "delete-btn";
-    div.classList.add("newTask")
-    deleteBtn.textContent="Delete"
-    
-    taskName.appendChild(checkboxInput);
-    div.append(taskName)
-    div.append(deleteBtn);
-    task.append(div);
-   
-taskName.append(input.value);
-   input.value = "";
+function removeFromStorage(id) {
+  const storeList = localStorage.getItem("tasks");
+  const parseList = JSON.parse(storeList) || [];
+  const filterList = parseList.filter((item) => item.id !== id);
+  const stringifyList = JSON.stringify(filterList);
+  localStorage.setItem("tasks", stringifyList);
 }
 
-//Event delegation
-task.addEventListener("click", (e) => {
-  if (e.target.id == "delete-btn") {
-    e.target.parentElement.remove();
-  }
-  if (e.target.type === "checkbox") {
-    clickToCheckBox(e);
-  }
-})
-function deleteTask(e) {
-    console.log("clicked")
-    
-    e.target.parentElement.remove(); //target => deltebtn , parent => div
-}
-
-function clickToCheckBox(e) {
-    console.log("click");
-    if (e.target.checked) {
-      e.target.parentElement.parentElement.style.backgroundColor = "#adadadff";
-      e.target.parentElement.parentElement.style.textDecoration =
-        "line-through";
-    }
-    else {
-         e.target.parentElement.parentElement.style.backgroundColor =
-           "";
-         e.target.parentElement.parentElement.style.textDecoration =
-           "";
-    }
-}
-
+document.addEventListener("DOMContentLoaded", (e) => {
+  const storeList = localStorage.getItem("tasks");
+  const parseList = JSON.parse(storeList) || [];
+  const element = parseList.map((item) => createATask(item.id, item.value));
+  containerTask.append(...element);
+});

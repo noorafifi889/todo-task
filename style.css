@@ -61,6 +61,12 @@ h1 {
     box-shadow: 0 0 5px gray;
     border: none;
 }
+form {
+    display: flex;
+}
+form input {
+    flex: 1;
+}
 
 .newTask {
 
@@ -71,6 +77,14 @@ h1 {
     align-items: center;
     justify-content: space-between;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.divContainar{
+    display: flex
+;
+    justify-content: center;
+    align-items: baseline;
+    gap: 18px;
 }
 
 .newTask p {
@@ -86,7 +100,7 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
-#delete-btn {
+.delete-btn {
     background-color: #dc3545;
     color: white;
     border: none;
@@ -95,6 +109,6 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
-#delete-btn:hover {
+.delete-btn:hover {
     background-color: #c82333;
 }
