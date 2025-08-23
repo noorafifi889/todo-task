@@ -52,6 +52,7 @@ containerTask.addEventListener("click", (e) => {
     const taskId = e.target.getAttribute("data-task-id");
     const removeTask = document.getElementById(`task-item-${taskId}`);
    
+<<<<<<< HEAD
     removeTask.remove();
     removeFromStorage(taskId);
   }
@@ -62,6 +63,40 @@ function removeFromStorage(id) {
   const filterList = parseList.filter((item) => item.id !== id);
   const stringifyList = JSON.stringify(filterList);
   localStorage.setItem("tasks", stringifyList);
+=======
+taskName.append(input.value);
+   input.value = "";// to return a input is empty 
+}
+
+//Event delegation
+task.addEventListener("click", (e) => {
+  if (e.target.id == "delete-btn") {// if a target is deletebtn ->  delete if 
+   deleteTask(e)
+  }
+  if (e.target.type === "checkbox") {
+    clickToCheckBox(e);
+  }
+})
+function deleteTask(e) {
+    console.log("clicked")
+    
+    e.target.parentElement.remove(); //target => deltebtn , parent => div
+}
+
+function clickToCheckBox(e) {
+    console.log("click");
+    if (e.target.checked) {
+      e.target.parentElement.parentElement.style.backgroundColor = "#adadadff"; 
+      e.target.parentElement.parentElement.style.textDecoration =
+        "line-through";
+    }
+    else {
+         e.target.parentElement.parentElement.style.backgroundColor =
+           "";
+         e.target.parentElement.parentElement.style.textDecoration =
+           "";
+    }
+>>>>>>> 43eba106fc6e862631326b75baeec684c7f505ba
 }
 
 document.addEventListener("DOMContentLoaded", (e) => {
