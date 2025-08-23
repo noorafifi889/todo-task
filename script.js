@@ -51,7 +51,7 @@ containerTask.addEventListener("click", (e) => {
   if (e.target.classList.contains("delete-btn")) {
     const taskId = e.target.getAttribute("data-task-id");
     const removeTask = document.getElementById(`task-item-${taskId}`);
-    console.log(removeTask);
+   
     removeTask.remove();
     removeFromStorage(taskId);
   }
