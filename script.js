@@ -2,7 +2,7 @@ const inputTask = document.getElementById("input-task");
 const from = document.getElementById("form");
 const containerTask = document.getElementById("container2");
 
-function handler(e) {
+function handleTaskSubmit(e) {
   e.preventDefault();
   //create a element
   const id = "task-" + Date.now();
@@ -12,12 +12,12 @@ function handler(e) {
   containerTask.append(task);
   saveToStorage(id, value);
 }
-from.addEventListener("submit", handler);
+from.addEventListener("submit", handleTaskSubmit);
 
 function saveToStorage(id, value) {
   const storeList = localStorage.getItem("tasks");
   const parseList = JSON.parse(storeList) || [];
-  parseList.push({ id, value });
+  parseList.push({ id, value, completed: false });
   const stringifyList = JSON.stringify(parseList);
   localStorage.setItem("tasks", stringifyList);
 }
@@ -51,8 +51,7 @@ containerTask.addEventListener("click", (e) => {
   if (e.target.classList.contains("delete-btn")) {
     const taskId = e.target.getAttribute("data-task-id");
     const removeTask = document.getElementById(`task-item-${taskId}`);
-   
-<<<<<<< HEAD
+
     removeTask.remove();
     removeFromStorage(taskId);
   }
@@ -63,45 +62,58 @@ function removeFromStorage(id) {
   const filterList = parseList.filter((item) => item.id !== id);
   const stringifyList = JSON.stringify(filterList);
   localStorage.setItem("tasks", stringifyList);
-=======
-taskName.append(input.value);
-   input.value = "";// to return a input is empty 
 }
 
 //Event delegation
-task.addEventListener("click", (e) => {
-  if (e.target.id == "delete-btn") {// if a target is deletebtn ->  delete if 
-   deleteTask(e)
+containerTask.addEventListener("click", (e) => {
+  if (e.target.id == "delete-btn") {
+    // if a target is deletebtn ->  delete if
+    deleteTask(e);
   }
   if (e.target.type === "checkbox") {
     clickToCheckBox(e);
   }
-})
+});
 function deleteTask(e) {
-    console.log("clicked")
-    
-    e.target.parentElement.remove(); //target => deltebtn , parent => div
+  console.log("clicked");
+
+  e.target.parentElement.remove(); //target => deltebtn , parent => div
 }
 
 function clickToCheckBox(e) {
-    console.log("click");
-    if (e.target.checked) {
-      e.target.parentElement.parentElement.style.backgroundColor = "#adadadff"; 
-      e.target.parentElement.parentElement.style.textDecoration =
-        "line-through";
-    }
-    else {
-         e.target.parentElement.parentElement.style.backgroundColor =
-           "";
-         e.target.parentElement.parentElement.style.textDecoration =
-           "";
-    }
->>>>>>> 43eba106fc6e862631326b75baeec684c7f505ba
+  const taskId = e.target.id;
+  const storeList = JSON.parse(localStorage.getItem("tasks")) || [];
+  const taskIndex = storeList.findIndex((item) => item.id === taskId);
+  if (taskIndex !== -1) {
+    storeList[taskIndex].completed = e.target.checked;
+    localStorage.setItem("tasks", JSON.stringify(storeList));
+  }
+
+  const taskLabel = e.target.nextElementSibling;
+  const taskDiv = e.target.closest(".newTask");
+
+  if (e.target.checked) {
+    taskDiv.style.backgroundColor = "#adadadff";
+    taskLabel.style.textDecoration = "line-through";
+  } else {
+    taskDiv.style.backgroundColor = "";
+    taskLabel.style.textDecoration = "";
+  }
 }
 
-document.addEventListener("DOMContentLoaded", (e) => {
-  const storeList = localStorage.getItem("tasks");
-  const parseList = JSON.parse(storeList) || [];
-  const element = parseList.map((item) => createATask(item.id, item.value));
+document.addEventListener("DOMContentLoaded", () => {
+  const storeList = JSON.parse(localStorage.getItem("tasks")) || [];
+  const element = storeList.map((item) => {
+    const taskEl = createATask(item.id, item.value);
+    const checkbox = taskEl.querySelector("input[type='checkbox']");
+    if (item.completed) {
+      checkbox.checked = true;
+      taskEl.style.backgroundColor = "#adadadff";
+      const label = taskEl.querySelector("label");
+      label.style.textDecoration = "line-through";
+    }
+    return taskEl;
+  });
   containerTask.append(...element);
 });
+
